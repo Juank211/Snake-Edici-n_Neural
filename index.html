@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Snake IA - Edición Neural</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Pantalla de Acceso Simple -->
+        <div id="login-screen" class="screen active">
+            <div class="container neon-border">
+                <h1 class="glitch" data-text="SNAKE IA">SNAKE IA</h1>
+                <p class="subtitle">Acceso Neural Local</p>
+                
+                <form id="access-form">
+                    <div class="input-group">
+                        <input type="text" id="username" placeholder="Nombre de usuario" required>
+                        <div class="input-line"></div>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" placeholder="Correo electrónico" required>
+                        <div class="input-line"></div>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="remember-me">
+                        <label for="remember-me">Recordarme en este dispositivo</label>
+                    </div>
+                    <button type="submit" class="btn-primary">¡A JUGAR!</button>
+                </form>
+                
+                <div id="login-message" class="message"></div>
+            </div>
+        </div>
+
+        <!-- Pantalla del Juego -->
+        <div id="game-screen" class="screen">
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="stats">
+                        <div class="stat-card">
+                            <span class="stat-label">PUNTOS</span>
+                            <span id="score" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">RÉCORD</span>
+                            <span id="high-score" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">NIVEL</span>
+                            <span id="level" class="stat-value">1</span>
+                        </div>
+                    </div>
+                    <div class="player-info">
+                        <span id="player-name" class="player-name"></span>
+                        <button id="logout-btn" class="btn-logout">Cambiar jugador</button>
+                    </div>
+                </div>
+
+                <div class="game-area">
+                    <canvas id="game-canvas"></canvas>
+                    <div id="special-effect" class="special-effect hidden">
+                        <div class="special-timer">
+                            <div id="special-timer-bar"></div>
+                        </div>
+                        <span class="special-text">✨ MODO ESPECIAL ACTIVADO ✨</span>
+                    </div>
+                </div>
+
+                <div class="game-controls">
+                    <div class="ai-status">
+                        <div class="neural-icon"></div>
+                        <span>IA ENTRENADA CON TEACHABLE MACHINE</span>
+                        <a href="https://teachablemachine.withgoogle.com/models/poBNCNi08/" target="_blank" class="teachable-link">Ver modelo</a>
+                    </div>
+                    <div class="prediction-indicator">
+                        <span>Dirección IA: </span>
+                        <span id="ai-direction" class="direction-badge">⬆️</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de Ranking -->
+        <div id="ranking-screen" class="screen">
+            <div class="container neon-border">
+                <h2>🏆 TABLA DE CLASIFICACIÓN 🏆</h2>
+                <div id="ranking-list" class="ranking-list">
+                    <div class="loading">Cargando ranking...</div>
+                </div>
+                <button id="back-to-game" class="btn-primary">Volver al juego</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="webcam-container" style="display: none;"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.15.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+    <script src="supabase.js"></script>
+    <script src="game.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
